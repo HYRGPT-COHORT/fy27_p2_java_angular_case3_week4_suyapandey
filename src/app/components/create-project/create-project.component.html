@@ -1,0 +1,113 @@
+<div class="create-project-container">
+
+  <div class="project-card">
+
+    <h2>Create Project</h2>
+
+    <p class="subtitle">
+      Create a new project
+    </p>
+
+    <!-- Error -->
+    <div
+      class="error-message"
+      *ngIf="errorMessage"
+    >
+      {{ errorMessage }}
+    </div>
+
+    <!-- Success -->
+    <div
+      class="success-message"
+      *ngIf="successMessage"
+    >
+      {{ successMessage }}
+    </div>
+
+    <!-- Project Name -->
+    <div class="form-group">
+
+      <label for="projectName">
+        Project Name
+      </label>
+
+      <input
+        id="projectName"
+        type="text"
+        [(ngModel)]="project.projectName"
+        placeholder="Enter project name"
+      />
+
+    </div>
+
+    <!-- Product Owner -->
+    <div class="form-group">
+
+      <label for="productOwnerId">
+        Product Owner ID
+      </label>
+
+      <input
+        id="productOwnerId"
+        type="number"
+        [(ngModel)]="project.productOwnerId"
+        min="1"
+      />
+
+    </div>
+
+    <!-- Start Date -->
+    <div class="form-group">
+
+      <label for="startDate">
+        Start Date
+      </label>
+
+      <input
+        id="startDate"
+        type="date"
+        [(ngModel)]="project.startDate"
+      />
+
+    </div>
+
+    <!-- End Date -->
+    <div class="form-group">
+
+      <label for="endDate">
+        End Date
+      </label>
+
+      <input
+        id="endDate"
+        type="date"
+        [(ngModel)]="project.endDate"
+      />
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-container">
+
+      <button
+        type="button"
+        class="create-button"
+        (click)="createProject()"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Creating...' : 'Create Project' }}
+      </button>
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="goBack()"
+      >
+        Back
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
